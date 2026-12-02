@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Pokemon API Testing" tests="5" time="1.998">
+  <testsuite name="Pikachu" id="ca57cef9-60d1-4ff5-ab46-ce34a46e0c5e" timestamp="2026-12-02T01:55:58.917Z" tests="6" failures="0" errors="0" time="0.897">
+    <testcase name="Status code is 200" time="0.897" classname="Pikachu"/>
+    <testcase name="Response is JSON" time="0.897" classname="Pikachu"/>
+    <testcase name="Pokemon name is pikachu" time="0.897" classname="Pikachu"/>
+    <testcase name="Pokemon ID is 25" time="0.897" classname="Pikachu"/>
+    <testcase name="Pokemon has electric type" time="0.897" classname="Pikachu"/>
+    <testcase name="Pokemon has abilities" time="0.897" classname="Pikachu"/>
+  </testsuite>
+  <testsuite name="Charizard" id="33fc8b50-9e55-4431-b604-1f4628894b04" timestamp="2026-12-02T01:55:58.917Z" tests="4" failures="0" errors="0" time="0.167">
+    <testcase name="Status code is 200" time="0.167" classname="Charizard"/>
+    <testcase name="Pokemon name is charizard" time="0.167" classname="Charizard"/>
+    <testcase name="Pokemon ID is 6" time="0.167" classname="Charizard"/>
+    <testcase name="Pokemon has fire type" time="0.167" classname="Charizard"/>
+  </testsuite>
+  <testsuite name="Bulbasaur" id="2bf52dd1-6620-4218-8cf2-588caed6ec9b" timestamp="2026-12-02T01:55:58.917Z" tests="4" failures="0" errors="0" time="0.108">
+    <testcase name="Status code is 200" time="0.108" classname="Bulbasaur"/>
+    <testcase name="Pokemon name is bulbasaur" time="0.108" classname="Bulbasaur"/>
+    <testcase name="Pokemon ID is 1" time="0.108" classname="Bulbasaur"/>
+    <testcase name="Pokemon has grass type" time="0.108" classname="Bulbasaur"/>
+  </testsuite>
+  <testsuite name="Electric" id="7ec68ad0-6b60-4d5a-b996-04e13153b727" timestamp="2026-12-02T01:55:58.917Z" tests="3" failures="0" errors="0" time="0.723">
+    <testcase name="Status code is 200" time="0.723" classname="Electric"/>
+    <testcase name="Type name is electric" time="0.723" classname="Electric"/>
+    <testcase name="Type has Pokemon information" time="0.723" classname="Electric"/>
+  </testsuite>
+  <testsuite name="Errortest" id="dcf7b41a-46d7-4728-9479-5887c2fab911" timestamp="2026-12-02T01:55:58.917Z" tests="1" failures="0" errors="0" time="0.103">
+    <testcase name="Status code is 404" time="0.103" classname="Errortest"/>
+  </testsuite>
+</testsuites>

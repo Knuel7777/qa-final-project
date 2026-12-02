@@ -1,0 +1,238 @@
+{
+  "info": {
+    "_postman_id": "ab232dfc-afd6-4401-8c08-a263e64a2949",
+    "name": "Pokemon API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59978038",
+    "_collection_link": "https://go.postman.co/collection/59978038-ab232dfc-afd6-4401-8c08-a263e64a2949?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Pikachu",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Pokemon name is pikachu\", function () {",
+              "    pm.expect(response.name).to.eql(\"pikachu\");",
+              "});",
+              "",
+              "pm.test(\"Pokemon ID is 25\", function () {",
+              "    pm.expect(response.id).to.eql(25);",
+              "});",
+              "",
+              "pm.test(\"Pokemon has electric type\", function () {",
+              "    const types = response.types.map(",
+              "        item => item.type.name",
+              "    );",
+              "",
+              "    pm.expect(types).to.include(\"electric\");",
+              "});",
+              "",
+              "pm.test(\"Pokemon has abilities\", function () {",
+              "    pm.expect(response.abilities.length).to.be.greaterThan(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/pikachu",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "pikachu"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Charizard",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Pokemon name is charizard\", function () {",
+              "    pm.expect(response.name).to.eql(\"charizard\");",
+              "});",
+              "",
+              "pm.test(\"Pokemon ID is 6\", function () {",
+              "    pm.expect(response.id).to.eql(6);",
+              "});",
+              "",
+              "pm.test(\"Pokemon has fire type\", function () {",
+              "    const types = response.types.map(",
+              "        item => item.type.name",
+              "    );",
+              "",
+              "    pm.expect(types).to.include(\"fire\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/charizard",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "charizard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Bulbasaur",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Pokemon name is bulbasaur\", function () {",
+              "    pm.expect(response.name).to.eql(\"bulbasaur\");",
+              "});",
+              "",
+              "pm.test(\"Pokemon ID is 1\", function () {",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"Pokemon has grass type\", function () {",
+              "    const types = response.types.map(",
+              "        item => item.type.name",
+              "    );",
+              "",
+              "    pm.expect(types).to.include(\"grass\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/bulbasaur",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "bulbasaur"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Electric",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Type name is electric\", function () {",
+              "    pm.expect(response.name).to.eql(\"electric\");",
+              "});",
+              "",
+              "pm.test(\"Type has Pokemon information\", function () {",
+              "    pm.expect(response.pokemon.length).to.be.greaterThan(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/type/electric",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "type",
+            "electric"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Errortest",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pokemon/99999999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pokemon",
+            "99999999"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
