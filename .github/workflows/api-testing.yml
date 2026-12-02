@@ -1,0 +1,51 @@
+name: Pokemon API Automation
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    name: API Automation Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Configure Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Step 3: Install dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # Step 4: Run Newman
+      - name: Run Newman Tests
+        run: npm run test:newman
+
+      # Step 5: Run Playwright API Tests
+      - name: Run Playwright API Tests
+        if: ${{ success() || failure() }}
+        run: npm run test:api
+
+      # Step 6: Upload reports
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokemon-api-test-reports
+          path: |
+            reports/
+            playwright-report/
+          if-no-files-found: ignore
